@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Work Sans', sans-serif;
+  background: linear-gradient(170deg, #efe6d5 0%, #f8f4eb 46%, #fdfbf6 100%);
+  color: #1d2429;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Fraunces', serif;
+}
+
+/* Global Layout Structure */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* Global Layout Structure */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* Dark Mode Variables and Overrides */
+body.dark-mode {
+  background: linear-gradient(170deg, #111827 0%, #1f2937 46%, #111827 100%);
+  color: #f3f4f6;
+}
+
+body.dark-mode .global-header {
+  background-color: rgba(17, 24, 39, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .logo-text {
+  color: #f3f4f6;
+}
+
+body.dark-mode .header-logo:hover .logo-text {
+  color: #ef4444;
+}
+
+body.dark-mode .header-nav a {
+  color: #d1d5db;
+}
+
+body.dark-mode .header-nav a:hover,
+body.dark-mode .header-nav a.active {
+  color: #ef4444;
+}
+
+/* Comprehensive Dark Mode Overrides */
+body.dark-mode, 
+body.dark-mode .app-wrapper, 
+body.dark-mode .landing-page,
+body.dark-mode .auth-layout {
+  background: linear-gradient(170deg, #111827 0%, #1f2937 46%, #111827 100%) !important;
+  color: #f3f4f6 !important;
+}
+
+body.dark-mode .auth-card,
+body.dark-mode .food-card,
+body.dark-mode .contact-form-container,
+body.dark-mode .store-card,
+body.dark-mode .promo-card,
+body.dark-mode .contact-card {
+  background-color: #1e293b !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #374151;
+}
+
+body.dark-mode .auth-title,
+body.dark-mode .auth-subtitle,
+body.dark-mode .auth-brand,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .btn-social,
+body.dark-mode .input-wrapper {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+  color: white !important;
+}
+
+body.dark-mode .input-wrapper input {
+  background-color: transparent !important;
+}
+
+body.dark-mode .btn-black,
+body.dark-mode .btn-modern-primary {
+  background-color: #ef4444 !important;
+  color: white !important;
+}
+
+body.dark-mode .hero-modern-title {
+  color: #fff !important;
+}
+
+body.dark-mode .divider span {
+  background-color: #1e293b !important;
+}
+
+body.dark-mode .contact-info,
+body.dark-mode .hero-blob {
+  background: linear-gradient(135deg, #7f1d1d 0%, #be123c 100%) !important;
+}
+
+body.dark-mode .food-name, 
+body.dark-mode .store-name {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .service-list h4 {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .global-footer {
+  background-color: #111827 !important;
+  color: #cbd5e1 !important;
+  border-top: 1px solid #334155;
+}
+
+body.dark-mode .footer-heading {
+  color: #f8fafc !important;
+}
+
+body.dark-mode footer a {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode footer a:hover {
+  color: #ef4444 !important;
+}
+
+/* =========================================================
+   UI INTERACTIVITY & ANIMATION GLOBAL ENHANCEMENTS
+   ========================================================= */
+
+/* 1. Page & Component Staggered Entrance */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.stores-page, .menu-container, .landing-page, .about-page, .contact-page, .auth-container, .stores-hero, .menu-hero {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Interactive Buttons */
+button, .btn-primary, .btn-secondary, a {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-primary:hover, button.btn-primary:hover, .btn-reset:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35) !important;
+  filter: brightness(1.1);
+}
+
+.btn-primary:active, button.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background-color: #f1f5f9;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+body.dark-mode .btn-secondary:hover {
+  background-color: #334155;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 3. Filter & Category Button Smooth Toggles */
+.filter-btn, .category-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.filter-btn:hover, .category-btn:hover {
+  transform: translateY(-3px);
+  color: white !important;
+  background-color: #ef4444 !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 8px 16px rgba(239, 68, 68, 0.25);
+}
+.filter-btn.active, .category-btn.active {
+  animation: pulseGlow 2s infinite;
+}
+
+/* 4. Elegant Card Hover Effects (Menu, Stores, Food, Features) */
+.store-card, .menu-item-card, .feature-card, .food-card, .about-card, .team-card, .contact-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  will-change: transform, box-shadow;
+}
+
+.store-card:hover, .menu-item-card:hover, .feature-card:hover, .food-card:hover, .about-card:hover, .team-card:hover, .contact-card:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+  z-index: 10;
+}
+
+body.dark-mode .store-card:hover, 
+body.dark-mode .menu-item-card:hover, 
+body.dark-mode .feature-card:hover, 
+body.dark-mode .food-card:hover,
+body.dark-mode .about-card:hover,
+body.dark-mode .contact-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
+  border-color: #ef4444 !important;
+}
+
+/* 5. Image Zooms Inside Cards */
+.store-banner, .menu-item-img-wrapper, .food-card-img-wrapper, .about-img-wrapper {
+  overflow: hidden;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.store-banner-img, .menu-item-img, .food-card img, .about-image {
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  will-change: transform;
+}
+
+.store-card:hover .store-banner-img,
+.menu-item-card:hover .menu-item-img,
+.food-card:hover img,
+.about-card:hover .about-image {
+  transform: scale(1.1) rotate(1deg) !important;
+}
+
+/* 6. Inputs & Search Interactions */
+input, textarea, select {
+  transition: all 0.3s ease !important;
+}
+input:focus, textarea:focus, select:focus, .search-wrapper:focus-within {
+  outline: none !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+  transform: scale(1.02);
+}
+
+/* 7. Header Navigation & Logo */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ef4444;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+.brand-name {
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+.logo-link:hover .brand-name {
+  transform: scale(1.05);
+  text-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* 8. Icons & Badges interaction */
+.store-meta .store-action, .cart-icon-wrapper {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.store-card:hover .store-action {
+  transform: translateX(5px) scale(1.2);
+  color: #ef4444;
+}
+
+/* Social links bounce */
+.social-link {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.social-link:hover {
+  transform: translateY(-5px) scale(1.2);
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 50%;
+}

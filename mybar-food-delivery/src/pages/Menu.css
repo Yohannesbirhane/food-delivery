@@ -1,0 +1,624 @@
+
+/* -------------------------------------
+ * NEW MENU PAGE STYLES (Header & Categories)
+ * ------------------------------------- */
+
+.menu-page {
+  background-color: var(--bg-light, #f8f9fa);
+  min-height: calc(100vh - 80px);
+  padding-bottom: 6rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark, #111827);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .menu-page {
+  background-color: var(--bg-dark, #0f172a);
+  color: var(--text-light, #f8fafc);
+}
+
+/* Header Section */
+.menu-header {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-red, #ef4444) 0%, #991b1b 100%);
+  padding: 6rem 2rem;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  border-radius: 0 0 3rem 3rem;
+  margin-bottom: 4rem;
+  box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.2);
+}
+
+body.dark-mode .menu-header {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulseGlow 8s infinite alternate ease-in-out;
+}
+
+.menu-header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.menu-header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.menu-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 0;
+  animation: fadeInUp 0.6s ease forwards 0.1s;
+  animation-fill-mode: both;
+}
+
+/* Main Layout & Filters */
+.menu-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+  animation: fadeInUp 0.6s ease forwards 0.3s;
+  animation-fill-mode: both;
+}
+
+.filter-btn {
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: #475569;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  font-family: 'Inter', sans-serif;
+}
+
+body.dark-mode .filter-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.filter-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-red, #ef4444);
+  color: var(--primary-red, #ef4444);
+  box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.15);
+}
+
+body.dark-mode .filter-btn:hover {
+  border-color: var(--primary-red, #ef4444);
+  color: #f8fafc;
+}
+
+.filter-btn.active {
+  background: var(--primary-red, #ef4444);
+  border-color: var(--primary-red, #ef4444);
+  color: white;
+  box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Menu Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.menu-item-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-mode .menu-item-card {
+  background: #1e293b;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+}
+
+.menu-item-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px -10px rgba(239, 68, 68, 0.15);
+}
+
+.menu-item-img-wrapper {
+  overflow: hidden;
+  border-radius: 1rem;
+  height: 200px;
+  position: relative;
+}
+
+.menu-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.menu-item-card:hover .menu-item-img {
+  transform: scale(1.08);
+}
+
+.menu-item-info {
+  padding: 1rem 0.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-item-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: #111827;
+}
+
+body.dark-mode .menu-item-name {
+  color: #f8fafc;
+}
+
+.menu-item-category {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+body.dark-mode .menu-item-category {
+  color: #94a3b8;
+}
+
+.menu-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.menu-item-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-red, #ef4444);
+}
+
+.btn-add-cart {
+  background: #111827;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .btn-add-cart {
+  background: white;
+  color: #111827;
+}
+
+.btn-add-cart:hover {
+  background: var(--primary-red, #ef4444);
+  color: white;
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-header {
+    padding: 4rem 1.5rem;
+    border-radius: 0 0 2rem 2rem;
+  }
+  
+  .menu-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .menu-filters {
+    gap: 0.5rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .menu-filters::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  .menu-filters::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+  
+  .filter-btn {
+    white-space: nowrap;
+  }
+}
+
+/* -------------------------------------
+ * OLD MENU STYLES BELOW
+ * ------------------------------------- */
+
+\n\n﻿.menu-page-container {
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 80px);
+  padding: 2rem 1rem 6rem;
+  font-family: 'Inter', sans-serif;
+  color: #111827;
+}
+
+.menu-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* 1. Promotional Voucher Banner */
+.promo-voucher-banner {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.banner-text h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+}
+
+.banner-text p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 500;
+}
+
+.gift-icon-large {
+  color: rgba(255, 255, 255, 0.9);
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.coupons-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.coupon-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.coupon-card:hover {
+  transform: translateY(-3px);
+}
+
+.coupon-discount {
+  color: #ef4444; /* Bold Red */
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.coupon-desc {
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* 2. Free Delivery Section */
+.free-delivery-strip {
+  background-color: white;
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 15px -5px rgba(0, 0, 0, 0.05);
+}
+
+.delivery-icon-wrapper {
+  background-color: #ecfdf5;
+  color: #10b981;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delivery-text {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+/* 3. Food Categories */
+.categories-section {
+  padding: 1rem 0;
+}
+
+.categories-scroll-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: none; /* Firefox */
+}
+
+.categories-scroll-container::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  min-width: 80px;
+  transition: transform 0.2s;
+}
+
+.category-item:hover {
+  transform: scale(1.05);
+}
+
+.category-img-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  padding: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.category-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.category-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: #4b5563;
+}
+
+/* 4. Offers For You Section */
+.offers-section {
+  margin-top: 1rem;
+}
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 1.5rem 0;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.offer-card {
+  background: white;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.15);
+}
+
+.offer-image-container {
+  height: 180px;
+  position: relative;
+}
+
+.offer-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offer-discount-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: #ef4444;
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+.offer-logo-wrapper {
+  position: absolute;
+  bottom: -20px;
+  left: 1.5rem;
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 50%;
+  padding: 3px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 5;
+}
+
+.offer-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.offer-info {
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.offer-restaurant {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.offer-item-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: #111827;
+}
+
+.offer-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.old-price {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.new-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #10b981; /* Green accent for price */
+}
+
+.add-btn-yellow {
+  background-color: #fbbf24; /* Bright Yellow */
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 10px rgba(251, 191, 36, 0.4);
+}
+
+.add-btn-yellow:hover {
+  background-color: #f59e0b;
+  transform: scale(1.1);
+}
+
+.add-btn-yellow:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .banner-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .banner-text h2 {
+    font-size: 1.5rem;
+  }
+}

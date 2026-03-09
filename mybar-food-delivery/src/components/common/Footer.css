@@ -1,0 +1,324 @@
+﻿.global-footer {
+  background-color: #ffffff;
+  color: #1f2937;
+  font-family: 'Work Sans', sans-serif;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #e5e7eb;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Beautiful Top Inner Glow */
+.global-footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ef4444 0%, #fca5a5 50%, #ef4444 100%);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 4rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .global-footer {
+    text-align: center;
+  }
+  .footer-logo {
+     justify-content: center;
+  }
+  .footer-socials {
+     justify-content: center;
+  }
+  .contact-details li {
+     justify-content: center;
+  }
+}
+
+/* Brand Column */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+  transform: translateY(-2px);
+}
+
+.logo-icon-wrapper {
+  width: 35px;
+  height: 35px;
+  background: #ef4444;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+.logo-icon-dot {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: 'Fraunces', serif;
+  margin: 0;
+  letter-spacing: -0.025em;
+  color: #111827;
+  transition: color 0.4s;
+}
+
+body.dark-mode .logo-text {
+  color: #ffffff;
+}
+
+.text-red {
+  color: #ef4444;
+}
+
+.footer-desc {
+  color: #4b5563;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  max-width: 90%;
+  transition: color 0.4s;
+}
+
+@media (max-width: 640px) {
+  .footer-desc {
+    margin: 0 auto 2rem;
+  }
+}
+
+/* Social Icons */
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #4b5563;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.footer-socials a:hover {
+  background: #ef4444;
+  color: white !important;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 8px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Link Columns */
+.footer-links-col h4, .footer-contact-col h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #111827;
+  position: relative;
+  padding-bottom: 0.5rem;
+  transition: color 0.4s;
+}
+
+body.dark-mode .footer-links-col h4, 
+body.dark-mode .footer-contact-col h4 {
+  color: #f9fafb;
+}
+
+.footer-links-col h4::after, .footer-contact-col h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background: #ef4444;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .footer-links-col h4::after, .footer-contact-col h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.footer-links-col ul, .contact-details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-links-col a, .contact-details li span {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.footer-links-col a:hover {
+  color: #ef4444;
+  transform: translateX(5px);
+}
+
+/* Contact Details */
+.contact-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 0.4s;
+}
+
+.contact-details li svg {
+  color: #ef4444;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Newsletter */
+.newsletter-form {
+  margin-top: 2rem;
+}
+
+.newsletter-input-group {
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.newsletter-input-group:focus-within {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.newsletter-input-group input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.8rem 1rem;
+  color: #1f2937;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.newsletter-input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.newsletter-input-group button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.newsletter-input-group button:hover {
+  background: #dc2626;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid #e5e7eb;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+}
+
+/* ========================================================= 
+   DARK MODE OVERRIDES 
+   ========================================================= */
+body.dark-mode .global-footer {
+  background-color: #111827;
+  border-top: 1px solid #374151;
+}
+
+body.dark-mode .footer-desc,
+body.dark-mode .footer-links-col a,
+body.dark-mode .contact-details li,
+body.dark-mode .contact-details li span {
+  color: #9ca3af;
+}
+
+body.dark-mode .footer-links-col a:hover {
+  color: #ef4444;
+}
+
+body.dark-mode .footer-socials a {
+  background: rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+}
+
+body.dark-mode .footer-socials a:hover {
+  background: #ef4444;
+  color: white !important;
+}
+
+body.dark-mode .newsletter-input-group {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .newsletter-input-group input {
+  color: white;
+}
+
+body.dark-mode .footer-bottom {
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #9ca3af;
+}
