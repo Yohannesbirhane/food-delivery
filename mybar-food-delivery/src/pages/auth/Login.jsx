@@ -1,4 +1,4 @@
-﻿import React from 'react'
+﻿import React, { useState } from 'react'
 import { Utensils, Mail, Lock } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
@@ -7,11 +7,26 @@ import './Login.css'
 export default function Login() {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Simulate a successful login and redirect to dashboard
-    navigate('/dashboard');
+    setError('');
+    
+    // Check for admin user
+    if (username === 'JohnB' && password === '3141Ybe#') {
+      navigate('/admin');
+      return;
+    }
+    
+    // Default flow
+    if (username && password) {
+       navigate('/dashboard');
+    } else {
+       setError('Please enter username and password');
+    }
   };
 
   return (
@@ -30,12 +45,18 @@ export default function Login() {
             <h1 className="auth-title">{t('welcomeBack')}</h1>
             <p className="auth-subtitle">{t('signInDetails')}</p>
 
-            <form className="auth-form">
+            <form className="auth-form" onSubmit={handleLogin}>
+              {error && <div className="error-message" style={{color: 'red', marginBottom: '10px'}}>{error}</div>}
               <div className="input-group">
                 <label>{t('usernameEmail')}</label>
                 <div className="input-wrapper shadow-sm">
                   <Mail size={18} className="input-icon" />
-                  <input type="text" placeholder={t('emailPlaceholder')} />
+                  <input 
+                    type="text" 
+                    placeholder="Username or email" 
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
                 </div>
               </div>
 
@@ -43,7 +64,12 @@ export default function Login() {
                 <label>{t('password')}</label>
                 <div className="input-wrapper shadow-sm">
                   <Lock size={18} className="input-icon" />
-                  <input type="password" placeholder="••••••••" />
+                  <input 
+                    type="password" 
+                    placeholder="••••••••" 
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
               </div>
 
@@ -55,7 +81,7 @@ export default function Login() {
                 <a href="#" className="forgot-pwd">{t('forgotPassword')}</a>
               </div>
 
-              <button type="button" onClick={handleLogin} className="btn-black shadow-md">{t('loginBtn')}</button>
+              <button type="submit" className="btn-black shadow-md">{t('loginBtn')}</button>
             </form>
 
             <div className="divider">

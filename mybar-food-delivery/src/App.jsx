@@ -13,6 +13,7 @@ import Contact from './pages/Contact'
 import Dashboard from './pages/customer/Dashboard'
 import Cart from './pages/customer/Cart'
 import RapidaLanding from './pages/RapidaLanding'
+import AdminDashboard from './pages/admin/AdminDashboard'
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="/dashboard/*" element={<Dashboard />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/rapida" element={<RapidaLanding />} />
+          <Route path="/admin/*" element={<AdminDashboard />} />
         </Routes>
       </main>
       <Footer />
